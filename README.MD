@@ -1,7 +1,7 @@
 # Portal de Scrum
 **Materia:** Evaluación de Proyectos · E.E.S.T. N° 4 de Berazategui  
 **Curso:** 7.º 4.ª, 2026 · Intensificación de diciembre  
-**Integrante:** Tiziano Ariel Curia  
+**Integrantes:** Tiziano Ariel Curia, Mora Agustina Pacheco y Santiago Elías Mac Carney  
 **Destinatarios:** alumnos de séptimo año del ciclo 2027.
 
 Portal educativo sobre Scrum. Sigue el ejemplo de un equipo que desarrolla la inscripción a un torneo escolar y explica las responsabilidades, los artefactos y sus compromisos, el ciclo del sprint y las ventajas del marco de trabajo.
