@@ -1,31 +1,46 @@
-const steps = document.querySelectorAll(".step button");
-function closeTips() {
-    document.querySelectorAll(".tip").forEach(tip => tip.hidden = true);
+const botones = document.querySelectorAll(".flow button");
+const ayuda = document.createElement("div");
+ayuda.id = "ayuda";
+ayuda.setAttribute("role", "tooltip");
+ayuda.hidden = true;
+document.body.append(ayuda);
+
+function ocultar() {
+    ayuda.hidden = true;
+    document.querySelector('[aria-describedby="ayuda"]')?.removeAttribute("aria-describedby");
 }
-steps.forEach((button, index) => {
-    const tip = document.createElement("span");
-    tip.className = "tip";
-    tip.id = "detalle-" + index;
-    tip.setAttribute("role", "tooltip");
-    tip.textContent = button.dataset.info;
-    tip.hidden = true;
-    button.parentElement.append(tip);
-    button.setAttribute("aria-describedby", tip.id);
-    function show() {
-        closeTips();
-        tip.hidden = false;
-    }
-    button.addEventListener("focus", show);
-    button.addEventListener("click", show);
-    button.parentElement.addEventListener("pointerenter", show);
-    button.parentElement.addEventListener("pointerleave", event => {
-        if (event.pointerType === "mouse") tip.hidden = true;
+
+function mostrar(boton) {
+    ocultar();
+    ayuda.textContent = boton.dataset.info;
+    boton.setAttribute("aria-describedby", ayuda.id);
+    ayuda.hidden = false;
+
+    const rect = boton.getBoundingClientRect();
+    const centro = rect.left + (rect.width - ayuda.offsetWidth) / 2;
+    const limite = document.documentElement.clientWidth - ayuda.offsetWidth - 8;
+    ayuda.style.left = Math.max(8, Math.min(centro, limite)) + "px";
+    const arriba = rect.top - ayuda.offsetHeight - 8;
+    ayuda.style.top = (arriba >= 8 ? arriba : rect.bottom + 8) + "px";
+}
+
+for (const boton of botones) {
+    boton.addEventListener("pointerenter", evento => {
+        if (evento.pointerType === "mouse") mostrar(boton);
     });
-    button.addEventListener("blur", () => tip.hidden = true);
+    boton.addEventListener("pointerleave", evento => {
+        if (evento.pointerType === "mouse") ocultar();
+    });
+    boton.addEventListener("focus", () => mostrar(boton));
+    boton.addEventListener("click", () => mostrar(boton));
+    boton.addEventListener("blur", ocultar);
+}
+
+document.addEventListener("pointerdown", evento => {
+    if (!evento.target.closest(".flow button")) ocultar();
 });
-document.addEventListener("pointerdown", event => {
-    if (!event.target.closest(".step")) closeTips();
+document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape") ocultar();
 });
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeTips();
-});
+window.addEventListener("resize", ocultar);
+window.addEventListener("scroll", ocultar, { passive: true });
